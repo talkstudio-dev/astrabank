@@ -1,0 +1,5 @@
+C:\dev\banking-kafka-system\fraud-detection-service\src\main\java\com\bank\fraud\config\KafkaConsumerConfig.java
+C:\dev\banking-kafka-system\fraud-detection-service\src\main\java\com\bank\fraud\listener\TransactionFraudListener.java
+C:\dev\banking-kafka-system\fraud-detection-service\src\main\java\com\bank\fraud\config\KafkaProducerConfig.java
+C:\dev\banking-kafka-system\fraud-detection-service\src\main\java\com\bank\fraud\service\FraudDetectionService.java
+C:\dev\banking-kafka-system\fraud-detection-service\src\main\java\com\bank\fraud\FraudDetectionServiceApplication.java

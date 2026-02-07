@@ -1,0 +1,27 @@
+package com.internetbank.app.model;
+
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class AccountTransaction {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String transactionId;
+    private Long accountId;
+    private BigDecimal amount;
+    private String type; // DEBIT, CREDIT
+    private String status; // PENDING, COMPLETED, CANCELLED
+    private LocalDateTime createdAt;
+}

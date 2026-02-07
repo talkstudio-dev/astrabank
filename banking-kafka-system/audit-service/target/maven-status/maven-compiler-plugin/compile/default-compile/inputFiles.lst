@@ -1,0 +1,5 @@
+C:\dev\banking-kafka-system\audit-service\src\main\java\com\bank\audit\repository\AuditLogRepository.java
+C:\dev\banking-kafka-system\audit-service\src\main\java\com\bank\audit\AuditServiceApplication.java
+C:\dev\banking-kafka-system\audit-service\src\main\java\com\bank\audit\model\AuditLog.java
+C:\dev\banking-kafka-system\audit-service\src\main\java\com\bank\audit\config\KafkaConsumerConfig.java
+C:\dev\banking-kafka-system\audit-service\src\main\java\com\bank\audit\listener\AuditEventListener.java

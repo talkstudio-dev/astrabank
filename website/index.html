@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra Bank - Digital Banking Reimagined</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Javanese', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #F8F8F8;
+            color: #4A4A4A;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #FFFFFF;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3A3A3A;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            font-weight: 700;
+            color: #8A8A8A;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links a {
+            color: #7A7A7A;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #3A3A3A;
+        }
+
+        .nav-links .jobs-link {
+            background: linear-gradient(135deg, #4A4A4A 0%, #6A6A6A 100%);
+            color: #FFFFFF !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .nav-links .jobs-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(74, 74, 74, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 8px rgba(74, 74, 74, 0);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            padding: 0.6rem 1.3rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background: #F0F0F0;
+            color: #5A5A5A;
+        }
+
+        .btn-secondary:hover {
+            background: #E8E8E8;
+        }
+
+        .btn-primary {
+            background: #4A4A4A;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #3A3A3A;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: #3A3A3A;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content .highlight {
+            color: #9A9A9A;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #7A7A7A;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-visual {
+            background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+            border-radius: 16px;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .card-mockup {
+            background: #FFFFFF;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .balance-label {
+            font-size: 0.8rem;
+            color: #AAAAAA;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #3A3A3A;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            background: #F8F8F8;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6A6A6A;
+            font-weight: 500;
+            transition: background 0.3s;
+            letter-spacing: 0.3px;
+        }
+
+        .action-btn:hover {
+            background: #F0F0F0;
+        }
+
+        /* Features Section */
+        .features {
+            background: #FFFFFF;
+            padding: 5rem 2rem;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #3A3A3A;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #8A8A8A;
+            font-weight: 400;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: #FAFAFA;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.04);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: #4A4A4A;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #3A3A3A;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #7A7A7A;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Jobs Section */
+        .jobs-section {
+            background: #F8F8F8;
+            padding: 5rem 2rem;
+        }
+
+        .jobs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .job-card {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #4A4A4A;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #3A3A3A;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-type {
+            background: #F0F0F0;
+            color: #5A5A5A;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .job-location {
+            color: #8A8A8A;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .job-description {
+            color: #6A6A6A;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background: #FAFAFA;
+            color: #5A5A5A;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .job-salary {
+            color: #4A4A4A;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .apply-btn {
+            background: #4A4A4A;
+            color: #FFFFFF;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .apply-btn:hover {
+            background: #3A3A3A;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: #FFFFFF;
+            border-top: 1px solid #ECECEC;
+            padding: 3rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-brand p {
+            color: #8A8A8A;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+            color: #4A4A4A;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #8A8A8A;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: #4A4A4A;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #F0F0F0;
+            text-align: center;
+            color: #AAAAAA;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #4A4A4A;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem , 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Astra <span>Bank</span></div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accounts">Accounts</a></li>
+                <li><a href="#cards">Cards</a></li>
+                <li><a href="#loans">Loans</a></li>
+                <li><a href="#investments">Investments</a></li>
+                <li><a href="#insurance">Insurance</a></li>
+                <li><a href="#jobs" class="jobs-link">🌟 Jobs</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+            
+            <div class="nav-cta">
+                <a href="#login" class="btn btn-secondary">Log In</a>
+                <a href="#signup" class="btn btn-primary">Open Account</a>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Banking that <span class="highlight">moves with you</span></h1>
+            <p>Experience effortless digital banking designed for modern life. Manage your money anytime, anywhere with Astra Bank.</p>
+            <div class="hero-cta">
+                <a href="#signup" class="btn btn-primary">Get Started</a>
+                <a href="#learn" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="card-mockup">
+                <div class="card-header">
+                    <span class="balance-label">Total Balance</span>
+                </div>
+                <div class="balance-amount">$24,580.00</div>
+                <div class="card-actions">
+                    <div class="action-btn">Transfer</div>
+                    <div class="action-btn">Pay</div>
+                    <div class="action-btn">Request</div>
+                </div>
+            </div>
+            <div class="card-mockup">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <span style="color: #8A8A8A; font-size: 0.9rem; font-weight: 500;">Recent Activity</span>
+                    <span style="color: #AAAAAA; font-size: 0.85rem; font-weight: 400;">View All →</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #F5F5F5;">
+                    <span style="font-weight: 500; color: #5A5A5A;">Coffee Shop</span>
+                    <span style="color: #8A8A8A; font-weight: 400;">-$4.50</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #F5F5F5;">
+                    <span style="font-weight: 500; color: #5A5A5A;">Salary Deposit</span>
+                    <span style="color: #6A9A7A; font-weight: 400;">+$3,200.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.8rem 0;">
+                    <span style="font-weight: 500; color: #5A5A5A;">Online Purchase</span>
+                    <span style="color: #8A8A8A; font-weight: 400;">-$89.99</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Everything you need to manage your money</h2>
+                <p>Powerful features designed to make banking simple and secure</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Smart Cards</h3>
+                    <p>Contactless debit and credit cards with real-time spending notifications and instant freeze controls.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Transfers</h3>
+                    <p>Send money to anyone instantly with zero fees. Pay bills and split expenses with just a tap.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Smart Insights</h3>
+                    <p>Automatic categorization and personalized insights to help you understand and optimize your spending.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Bank-Level Security</h3>
+                    <p>Your money is protected with 256-bit encryption, biometric authentication, and fraud monitoring.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>High-Yield Savings</h3>
+                    <p>Earn competitive interest rates on your savings with no minimum balance requirements or hidden fees.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Access</h3>
+                    <p>Use your account worldwide with no foreign transaction fees and competitive exchange rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jobs" class="jobs-section">
+        <div class="jobs-container">
+            <div class="section-header">
+                <h2>Join Our Tech Team</h2>
+                <p>Build the future of digital banking with cutting-edge technology</p>
+            </div>
+            <div class="jobs-grid">
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Senior Full Stack Developer</h3>
+                            <p class="job-location">📍 Salvador, Brazil (Hybrid)</p>
+                        </div>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-description">Lead the development of our core banking platform using Spring Boot, Angular, and AWS. Build scalable microservices and modern web applications.</p>
+                    <div class="job-skills">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$90k - $130k</span>
+                        <a href="#apply" class="apply-btn">Apply Now →</a>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Cloud Infrastructure Engineer</h3>
+                            <p class="job-location">📍 São Paulo, Brazil (Remote)</p>
+                        </div>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-description">Design and manage our cloud infrastructure on AWS. Implement CI/CD pipelines, containerization, and ensure high availability of banking systems.</p>
+                    <div class="job-skills">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">DevOps</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$85k - $120k</span>
+                        <a href="#apply" class="apply-btn">Apply Now →</a>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Backend Java Developer</h3>
+                            <p class="job-location">📍 Salvador, Brazil (Hybrid)</p>
+                        </div>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-description">Develop robust REST APIs and microservices for our internet banking platform. Work with enterprise-grade Java frameworks and modern cloud technologies.</p>
+                    <div class="job-skills">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Microservices</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$75k - $105k</span>
+                        <a href="#apply" class="apply-btn">Apply Now →</a>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Frontend Angular Developer</h3>
+                            <p class="job-location">📍 Remote (Brazil)</p>
+                        </div>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-description">Create beautiful, responsive user interfaces for our banking applications. Collaborate with designers and backend teams to deliver seamless user experiences.</p>
+                    <div class="job-skills">
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">RxJS</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">REST API</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$70k - $100k</span>
+                        <a href="#apply" class="apply-btn">Apply Now →</a>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Security Engineer</h3>
+                            <p class="job-location">📍 São Paulo, Brazil (Hybrid)</p>
+                        </div>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-description">Ensure the security of our banking platform. Implement security best practices, conduct audits, and protect customer data with cutting-edge technologies.</p>
+                    <div class="job-skills">
+                        <span class="skill-tag">Cybersecurity</span>
+                        <span class="skill-tag">AWS Security</span>
+                        <span class="skill-tag">Penetration Testing</span>
+                        <span class="skill-tag">Compliance</span>
+                        <span class="skill-tag">Java</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$95k - $140k</span>
+                        <a href="#apply" class="apply-btn">Apply Now →</a>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Mobile Developer (iOS/Android)</h3>
+                            <p class="job-location">📍 Remote (Brazil)</p>
+                        </div>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-description">Build native mobile applications for our digital banking platform. Create intuitive, high-performance apps that delight millions of users.</p>
+                    <div class="job-skills">
+                        <span class="skill-tag">Swift/Kotlin</span>
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">Mobile UI/UX</span>
+                        <span class="skill-tag">Git</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$80k - $115k</span>
+                        <a href="#apply" class="apply-btn">Apply Now →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Astra Bank</h3>
+                <p>Digital banking reimagined for the modern world. Simple, secure, and always there when you need it.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#checking">Checking</a></li>
+                    <li><a href="#savings">Savings</a></li>
+                    <li><a href="#credit-cards">Credit Cards</a></li>
+                    <li><a href="#loans">Loans</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#press">Press</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#security">Security</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Astra Bank. Member FDIC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+com\bank\fraud\FraudDetectionServiceApplication.class
+com\bank\fraud\service\FraudDetectionService.class
+com\bank\fraud\listener\TransactionFraudListener.class
+com\bank\fraud\config\KafkaConsumerConfig.class
+com\bank\fraud\config\KafkaProducerConfig.class

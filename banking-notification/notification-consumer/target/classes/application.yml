@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: notification-service-consumer
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 20
+        retry:
+          enabled: true
+          initial-interval: 500ms
+          max-attempts: 3
+          max-interval: 5s
+          multiplier: 2
+
+notifications:
+  exchange: notifications.exchange
+  queues:
+    email: notifications.email.q
+    sms: notifications.sms.q
+    push: notifications.push.q
+

@@ -1,0 +1,15 @@
+com\bank\common\events\TransactionEvent$TransactionEventBuilder.class
+com\bank\common\events\NotificationEvent.class
+com\bank\common\events\NotificationEvent$NotificationEventBuilder.class
+com\bank\common\events\TransactionEvent.class
+com\bank\common\events\FraudAlertEvent.class
+com\bank\common\events\AuditEvent.class
+com\bank\common\events\AuditEvent$AuditEventBuilder.class
+com\bank\common\events\TransactionEvent$TransactionStatus.class
+com\bank\common\events\NotificationEvent$NotificationType.class
+com\bank\common\events\TransactionEvent$TransactionType.class
+com\bank\common\events\AuditEvent$AuditAction.class
+com\bank\common\events\NotificationEvent$NotificationChannel.class
+com\bank\common\events\FraudAlertEvent$AlertSeverity.class
+com\bank\common\events\NotificationEvent$Priority.class
+com\bank\common\events\FraudAlertEvent$FraudAlertEventBuilder.class

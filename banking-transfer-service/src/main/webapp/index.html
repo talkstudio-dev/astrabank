@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Transfer Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .tech-stack h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .tech-item {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .endpoints {
+            margin-top: 30px;
+        }
+        
+        .endpoints h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .endpoint {
+            background: #f1f3f4;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .endpoint code {
+            background: #e8eaed;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+        
+        .post { background: #28a745; color: white; }
+        .get { background: #17a2b8; color: white; }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Banking Transfer Service</h1>
+        <p class="subtitle">Enterprise Fund Transfer System</p>
+        
+        <div class="tech-stack">
+            <h2>Technology Stack</h2>
+            <span class="tech-item">Java 8</span>
+            <span class="tech-item">Spring 4.0</span>
+            <span class="tech-item">RESTEasy 2.3</span>
+            <span class="tech-item">Hibernate 4.2</span>
+            <span class="tech-item">MySQL</span>
+            <span class="tech-item">JMS</span>
+            <span class="tech-item">WildFly</span>
+        </div>
+        
+        <div class="endpoints">
+            <h2>REST API Endpoints</h2>
+            
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <code>/rest/api/v1/transfers</code>
+                <p style="margin-top: 8px; color: #666;">Initiate a new fund transfer</p>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/rest/api/v1/transfers/{referenceNumber}</code>
+                <p style="margin-top: 8px; color: #666;">Get transfer by reference number</p>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/rest/api/v1/transfers/history/{accountNumber}?limit=10</code>
+                <p style="margin-top: 8px; color: #666;">Get transfer history for account</p>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/rest/api/v1/transfers/pending</code>
+                <p style="margin-top: 8px; color: #666;">Get all pending transfers</p>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/rest/api/v1/transfers/health</code>
+                <p style="margin-top: 8px; color: #666;">Health check endpoint</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Deployed on WildFly Application Server</p>
+            <p>Documentation: <a href="README.md">README.md</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "Banking Transfer Service API",
+    "description": "REST API endpoints for Fund Transfer Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/banking-transfer-service/rest/api/v1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transfers/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers", "health"]
+        },
+        "description": "Check service health status"
+      }
+    },
+    {
+      "name": "Initiate Transfer - Internal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountNumber\": \"ACC1001\",\n  \"toAccountNumber\": \"ACC1002\",\n  \"amount\": 500.00,\n  \"currency\": \"USD\",\n  \"transferType\": \"INTERNAL\",\n  \"description\": \"Payment for services\",\n  \"initiatedBy\": \"john.doe\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers"]
+        },
+        "description": "Initiate internal fund transfer"
+      }
+    },
+    {
+      "name": "Initiate Transfer - Domestic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountNumber\": \"ACC1003\",\n  \"toAccountNumber\": \"ACC1004\",\n  \"amount\": 2500.00,\n  \"currency\": \"USD\",\n  \"transferType\": \"DOMESTIC\",\n  \"description\": \"Vendor payment\",\n  \"initiatedBy\": \"bob.johnson\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers"]
+        },
+        "description": "Initiate domestic fund transfer"
+      }
+    },
+    {
+      "name": "Initiate Transfer - International",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountNumber\": \"ACC1005\",\n  \"toAccountNumber\": \"ACC1001\",\n  \"amount\": 1000.00,\n  \"currency\": \"USD\",\n  \"transferType\": \"INTERNATIONAL\",\n  \"description\": \"International wire transfer\",\n  \"initiatedBy\": \"charlie.brown\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers"]
+        },
+        "description": "Initiate international fund transfer"
+      }
+    },
+    {
+      "name": "Get Transfer by Reference",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transfers/TXN1706912345ABC123DE",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers", "TXN1706912345ABC123DE"]
+        },
+        "description": "Get transfer details by reference number (replace with actual reference)"
+      }
+    },
+    {
+      "name": "Get Transfer History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transfers/history/ACC1001?limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers", "history", "ACC1001"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Get transfer history for account ACC1001"
+      }
+    },
+    {
+      "name": "Get Transfer History - Account 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transfers/history/ACC1002?limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers", "history", "ACC1002"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Get transfer history for account ACC1002"
+      }
+    },
+    {
+      "name": "Get Pending Transfers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transfers/pending",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers", "pending"]
+        },
+        "description": "Get all pending transfers"
+      }
+    },
+    {
+      "name": "Test Insufficient Funds",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountNumber\": \"ACC1004\",\n  \"toAccountNumber\": \"ACC1001\",\n  \"amount\": 999999.00,\n  \"currency\": \"USD\",\n  \"transferType\": \"INTERNAL\",\n  \"description\": \"Test insufficient funds\",\n  \"initiatedBy\": \"test.user\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers"]
+        },
+        "description": "Test insufficient funds error (should return 400)"
+      }
+    },
+    {
+      "name": "Test Account Not Found",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountNumber\": \"ACC9999\",\n  \"toAccountNumber\": \"ACC1001\",\n  \"amount\": 100.00,\n  \"currency\": \"USD\",\n  \"transferType\": \"INTERNAL\",\n  \"description\": \"Test account not found\",\n  \"initiatedBy\": \"test.user\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers"]
+        },
+        "description": "Test account not found error (should return 404)"
+      }
+    }
+  ]
+}
