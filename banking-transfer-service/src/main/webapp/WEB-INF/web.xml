@@ -26,11 +26,6 @@
     </context-param>
     
     <context-param>
-        <param-name>resteasy.scan</param-name>
-        <param-value>true</param-value>
-    </context-param>
-    
-    <context-param>
         <param-name>resteasy.scan.providers</param-name>
         <param-value>true</param-value>
     </context-param>
@@ -39,7 +34,7 @@
         <param-name>resteasy.scan.resources</param-name>
         <param-value>true</param-value>
     </context-param>
-    
+
     <!-- Enable Spring integration with RESTEasy -->
     <context-param>
         <param-name>resteasy.spring.deployment.resources</param-name>
@@ -49,11 +44,6 @@
     <!-- RESTEasy Bootstrap Listener -->
     <listener>
         <listener-class>org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap</listener-class>
-    </listener>
-    
-    <!-- RESTEasy Spring Listener -->
-    <listener>
-        <listener-class>org.jboss.resteasy.plugins.spring.SpringContextLoaderListener</listener-class>
     </listener>
 
     <!-- RESTEasy Servlet -->

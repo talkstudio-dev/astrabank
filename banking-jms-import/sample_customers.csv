@@ -1,0 +1,11 @@
+Customer ID,First Name,Last Name,Email,Phone Number,Address,City,State,Zip Code,Country,Date of Birth,Status
+CUST001,John,Doe,john.doe@email.com,555-0101,123 Main St,New York,NY,10001,USA,1985-05-15,ACTIVE
+CUST002,Jane,Smith,jane.smith@email.com,555-0102,456 Oak Ave,Los Angeles,CA,90001,USA,1990-08-22,ACTIVE
+CUST003,Robert,Johnson,robert.j@email.com,555-0103,789 Pine Rd,Chicago,IL,60601,USA,1988-03-10,ACTIVE
+CUST004,Emily,Williams,emily.w@email.com,555-0104,321 Elm St,Houston,TX,77001,USA,1992-11-30,ACTIVE
+CUST005,Michael,Brown,michael.b@email.com,555-0105,654 Maple Dr,Phoenix,AZ,85001,USA,1987-07-18,ACTIVE
+CUST006,Sarah,Davis,sarah.d@email.com,555-0106,987 Cedar Ln,Philadelphia,PA,19101,USA,1991-02-25,INACTIVE
+CUST007,David,Miller,david.m@email.com,555-0107,147 Birch Ct,San Antonio,TX,78201,USA,1989-09-12,ACTIVE
+CUST008,Lisa,Wilson,lisa.w@email.com,555-0108,258 Spruce Way,San Diego,CA,92101,USA,1993-04-08,ACTIVE
+CUST009,James,Moore,james.m@email.com,555-0109,369 Willow Pl,Dallas,TX,75201,USA,1986-12-20,ACTIVE
+CUST010,Jennifer,Taylor,jennifer.t@email.com,555-0110,741 Ash Blvd,San Jose,CA,95101,USA,1994-06-14,ACTIVE

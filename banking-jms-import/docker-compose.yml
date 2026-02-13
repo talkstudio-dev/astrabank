@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: fileprocessing-db
+    environment:
+      POSTGRES_DB: fileprocessing
+      POSTGRES_USER: dbuser
+      POSTGRES_PASSWORD: dbpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - fileprocessing-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Apache ActiveMQ
+  activemq:
+    image: rmohr/activemq:5.16.6-alpine
+    container_name: fileprocessing-activemq
+    ports:
+      - "61616:61616"  # JMS
+      - "8161:8161"    # Web Console
+    environment:
+      ACTIVEMQ_ADMIN_LOGIN: admin
+      ACTIVEMQ_ADMIN_PASSWORD: admin
+    networks:
+      - fileprocessing-network
+    healthcheck:
+      test: ["CMD-SHELL", "netstat -an | grep 61616 > /dev/null; if [ 0 != $? ]; then exit 1; fi"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  # Spring Boot Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fileprocessing-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      activemq:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fileprocessing
+      SPRING_DATASOURCE_USERNAME: dbuser
+      SPRING_DATASOURCE_PASSWORD: dbpass
+      SPRING_ACTIVEMQ_BROKER_URL: tcp://activemq:61616
+      SPRING_ACTIVEMQ_USER: admin
+      SPRING_ACTIVEMQ_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - app_uploads:/app/uploads
+      - app_exports:/app/exports
+      - app_archive:/app/archive
+      - app_logs:/app/logs
+    networks:
+      - fileprocessing-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  app_uploads:
+  app_exports:
+  app_archive:
+  app_logs:
+
+networks:
+  fileprocessing-network:
+    driver: bridge

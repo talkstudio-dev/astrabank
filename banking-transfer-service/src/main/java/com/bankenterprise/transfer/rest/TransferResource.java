@@ -32,12 +32,23 @@ public class TransferResource {
     @Autowired
     private FundTransferService transferService;
     
+//    TransferResource(FundTransferService transferService) {
+//		this.transferService = transferService;
+//		// Default constructor for JAX-RS
+//	}
+//    
+    
     /**
      * Initiate a new fund transfer
      * POST /api/v1/transfers
      */
     @POST
     public Response initiateTransfer(TransferRequest request) {
+        if (request == null) {
+            logger.warn("REST: Transfer request payload is missing");
+            return buildErrorResponse(Response.Status.BAD_REQUEST, "Transfer request is required");
+        }
+
         logger.info("REST: Initiating transfer from {} to {}", 
             request.getFromAccountNumber(), 
             request.getToAccountNumber());
